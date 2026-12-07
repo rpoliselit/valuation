@@ -62,6 +62,8 @@ class stocks:
         soup = request_data(url)
         for index in indexes:
             indexes[index] = extract_index(index, soup, tag1 = 'h3', tag2 = 'strong')
+        if None in indexes.values():
+            return None
         if show:
             self.ibov_pl = indexes['P/L']
             self.ibov_pvp = indexes['P/VP']
@@ -74,6 +76,8 @@ class stocks:
         soup = request_data(url)
         for index in indexes:
             indexes[index] = extract_index(index, soup, tag1 = 'h3', tag2 = 'strong')
+        if None in indexes.values():
+            return None
         if show:
             self.ibrx_pl = indexes['P/L']
             self.ibrx_pvp = indexes['P/VP']
@@ -86,6 +90,8 @@ class stocks:
         soup = request_data(url)
         for index in indexes:
             indexes[index] = extract_index(index, soup, tag1 = 'h3', tag2 = 'strong')
+        if None in indexes.values():
+            return None
         if show:
             self.idiv_pl = indexes['P/L']
             self.idiv_pvp = indexes['P/VP']
