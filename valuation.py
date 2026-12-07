@@ -24,14 +24,22 @@ def request_from_fundamentus(asset = None):
 
 def extract_index(index, soup, tag1 = 'td', tag2 = 'td', text = False):
     html_tag = soup.select_one(f'{tag1}:-soup-contains("{index}")')
-    if html_tag:
-        num_text = html_tag.find_next(tag2).text
-        if text:
-            return num_text
-        if '-' in num_text:
-            return None
-        num_float = float(num_text.replace(',', '.').strip('%'))
-    return round(num_float, 2)
+    if html_tag is None:
+        print(f'Aviso: "{index}" não encontrado na página')
+        return None
+    next_tag = html_tag.find_next(tag2)
+    if next_tag is None:
+        return None
+    num_text = next_tag.text.strip()
+    if text:
+        return num_text
+    if '-' in num_text:
+        return None
+    try:
+        # formato brasileiro: 1.234,56 -> 1234.56
+        return round(float(num_text.strip('%').replace('.', '').replace(',', '.')), 2)
+    except ValueError:
+        return None
 
 class stocks:
 
