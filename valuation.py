@@ -1,8 +1,8 @@
 import datetime
 import pandas as pd
 import math
-import requests
 from bs4 import BeautifulSoup
+from curl_cffi import requests as cffi_requests
 
 soup = None
 pd.set_option('display.max_rows', None)
@@ -13,10 +13,10 @@ def create_timestamp():
     return now.strftime("%Y-%m-%d")
 
 def request_data(url):
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
-    response = requests.get(url, headers=headers)
-    soup = BeautifulSoup(response.content, 'html.parser')
-    return soup
+    response = cffi_requests.get(url, impersonate='chrome', timeout=20)
+    if response.status_code != 200:
+        print(f'Aviso: {url} retornou status {response.status_code}')
+    return BeautifulSoup(response.content, 'html.parser')
 
 def request_from_fundamentus(asset = None):
     url = 'https://www.fundamentus.com.br/detalhes.php?papel=' + asset
