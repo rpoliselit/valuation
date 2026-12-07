@@ -104,6 +104,8 @@ class stocks:
         # VPA == book value
         # LPA == EPS
         # BG = PL * PVP = 22.5
+        if None in (LPA, VPA, BG) or BG * LPA * VPA < 0:
+            return None
         price = math.sqrt(BG * LPA * VPA)
         return round(price, 2)
 
